@@ -15,6 +15,7 @@ export const renderizarFooter = (container = null) => {
 
    const pEl = document.createElement("p");
    pEl.textContent = "©2022 - [https://apx.school](https://apx.school)";
+   pEl.className = "p";
 
    const navEl = document.createElement("nav");
    navEl.className = "nav";
@@ -23,7 +24,7 @@ export const renderizarFooter = (container = null) => {
    logoLinkEl.className = "a";
 
    const logoimgEl = document.createElement("img");
-   logoimgEl.className = "img";
+   logoimgEl.className = "imgLogo";
    logoimgEl.src = "./assets/cristian.jpeg";
    logoimgEl.alt = "";
 
@@ -32,17 +33,17 @@ export const renderizarFooter = (container = null) => {
    logoLinkEl.href = "./index.html";
 
    const logoLinkedinEl = document.createElement("img");
-   logoLinkedinEl.className = "img";
+   logoLinkedinEl.className = "imgLogoApp";
    logoLinkedinEl.src = "./assets/icons/iconoLinkedin.png";
    logoLinkedinEl.alt = "";
 
    const logoGithubEl = document.createElement("img");
-   logoGithubEl.className = "img";
+   logoGithubEl.className = "imgLogoApp";
    logoGithubEl.src = "./assets/icons/iconoGithub.png";
    logoGithubEl.alt = "";
 
    const logoGmailEl = document.createElement("img");
-   logoGmailEl.className = "img";
+   logoGmailEl.className = "imgLogoApp";
    logoGmailEl.src = "./assets/icons/iconoGmail.png";
    logoGmailEl.alt = "";
 
@@ -89,18 +90,22 @@ export const renderizarFooter = (container = null) => {
    navEl.appendChild(ulEl);
 
    const iconoHome = document.createElement("img");
+   iconoHome.className = "imgIconosEnlaces";
    iconoHome.src = `./assets/icons/home.svg`;
    iconoHome.alt = "Icono de home";
 
    const iconoPortfolio = document.createElement("img");
+   iconoPortfolio.className = "imgIconosEnlaces";
    iconoPortfolio.src = `./assets/icons/portfolio.svg`;
    iconoPortfolio.alt = "Icono de portfolio";
 
    const iconoPhone = document.createElement("img");
+   iconoPhone.className = "imgIconosEnlaces";
    iconoPhone.src = `./assets/icons/phone.svg`;
    iconoPhone.alt = "Icono de phone";
 
    const iconoServicios = document.createElement("img");
+   iconoServicios.className = "imgIconosEnlaces";
    iconoServicios.src = `./assets/icons/user.svg`;
    iconoServicios.alt = "Icono de user";
 
