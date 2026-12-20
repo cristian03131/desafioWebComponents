@@ -13,9 +13,10 @@ export const renderizarFooter = (container = null) => {
     const contenedorFooterIconosEl = document.createElement("div");
    contenedorFooterIconosEl.className = "contenedorFooterIconos";
 
-   const pEl = document.createElement("p");
-   pEl.textContent = "©2022 - [https://apx.school](https://apx.school)";
-   pEl.className = "p";
+   const linkEnlace = document.createElement("a");
+   linkEnlace.className = "aLink";
+   linkEnlace.href = "https://apx.school";
+   linkEnlace.textContent = "©2022 - https://apx.school";
 
    const navEl = document.createElement("nav");
    navEl.className = "nav";
@@ -70,7 +71,9 @@ export const renderizarFooter = (container = null) => {
 
     linkGmailEl.appendChild(logoGmailEl);
     linkGmailEl.setAttribute("aria-label","Enviar correo");
-    linkGmailEl.href = "mailto:cristian.manuel.landeira@gmail.com";
+    linkGmailEl.href = "https://mail.google.com/mail/?view=cm&fs=1&to=cristian.manuel.landeira@gmail.com";
+    linkGmailEl.target = "_blank";
+    linkGmailEl.rel = "noopener noreferrer";
 
 
 
@@ -85,7 +88,7 @@ export const renderizarFooter = (container = null) => {
    const ulEl = document.createElement("ul");
 
    footerEl.appendChild(contenedorFooterEl);
-   contenedorFooterEl.append(logoLinkEl,contenedorFooterEnlacesEl,contenedorFooterIconosEl,pEl);
+   contenedorFooterEl.append(logoLinkEl,contenedorFooterEnlacesEl,contenedorFooterIconosEl,linkEnlace);
    contenedorFooterEnlacesEl.appendChild(navEl);
    navEl.appendChild(ulEl);
 
@@ -117,10 +120,12 @@ export const renderizarFooter = (container = null) => {
    enlaces.forEach((enlace, i) => {
     const liEl = document.createElement("li");
     const aEl = document.createElement("a");
+    aEl.className = "a";
     aEl.href = `${enlace.href}`;
     aEl.append(iconos[i],enlace.label);
-    ulEl.appendChild(liEl);
     liEl.appendChild(aEl);
+    ulEl.appendChild(liEl);
+    
    })
    
    contenedorFooterIconosEl.append(linkLinkedinEl,linkGithubEl,linkGmailEl);
