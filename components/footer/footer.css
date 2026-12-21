@@ -132,4 +132,12 @@
         justify-content: center;
         gap: 28px;
     }
+    
+    .contenedorFooter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;      /* centra horizontalmente */
+  justify-content: center;  /* agrupa todo en el centro vertical */
+  gap: 70px;                /* controlás qué tan juntos quedan los bloques */
+}
 }
