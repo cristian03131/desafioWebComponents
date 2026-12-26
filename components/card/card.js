@@ -24,22 +24,27 @@ export const createCard = (datos = {}) => {
   const { src, alt, titulo, descripcion, url } = datos;
   if (typeof src !== "string") return null;
 
-  const srcLimpio = src.trim();
-  if (!srcLimpio) return null;
+  const srcSeguro = obtenerUrlSegura(src);
 
-  const altLimpia = alt ? alt.trim() : "";
-  const tituloLimpio = titulo ? titulo.trim() : "Vista previa";
-  const altL = !altLimpia ? `imagen de ${tituloLimpio}` : altLimpia;
+  if(!srcSeguro) return null;
+
+     const altLimpia = alt ? alt.trim() : "";
+     const tituloLimpio = titulo ? titulo.trim() : "Vista previa";
+  
+     const altL = !altLimpia ? `imagen de ${tituloLimpio}` : altLimpia;
+  
+  
   const descripcionLimpia = descripcion
     ? descripcion.trim()
     : `descripcion de ${altL}`;
 
   const articleEl = document.createElement("article");
+  articleEl.classList.add("card");
   const imgEl = document.createElement("img");
   const h2El = document.createElement("h2");
   const pEl = document.createElement("p");
 
-  imgEl.src = srcLimpio;
+  imgEl.src = srcSeguro;
   imgEl.alt = altL;
   h2El.textContent = tituloLimpio;
   pEl.textContent = descripcionLimpia;
@@ -63,6 +68,8 @@ export const createCard = (datos = {}) => {
 export const renderizarGrillaCards = (container, items = []) => {
   if (!container || typeof container.replaceChildren !== "function") return [];
   if (!Array.isArray(items)) return [];
+
+  container.classList.add("grilla-cards");
 
   const cards = items
     .map((item) => createCard(item))
