@@ -1,0 +1,63 @@
+#contenedor-bienvenida{
+    width: 100%;
+    margin-top: 60px;
+    margin-bottom: 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+}
+
+#contenedor-bienvenida h2 {
+  line-height: 1.05; /* probá entre 1.0 y 1.15 hasta que calce con Figma */
+  margin: 0;
+}
+
+#contenedor-bienvenida img {
+  display: block;
+  max-width: 240px; /* ajustá a la proporción del Figma */
+  height: auto;
+  transform: translateX(-45px); /* probá valores chicos (+ o -) hasta clavar la punta */
+}
+
+h2 {
+    font-family: "Poppins", sans-serif;
+    font-weight: 700;
+    font-size: 3.75rem;
+    text-align: center;
+   
+}
+
+.texto-blanco {
+    color: #eeeeee;
+}
+
+.texto-celeste {
+    color: rgb(8, 184, 184);
+}
+
+@media(min-width: 768px){
+   #contenedor-bienvenida {
+    margin-top: 200px;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 580px;
+  }
+
+  #contenedor-bienvenida .texto-blanco {
+    text-align: left;
+  }
+     #contenedor-bienvenida h2 .br-mobile {
+        display: none;
+    }
+    #contenedor-bienvenida h2 {
+    text-align: left;
+    align-self: flex-start; /* si #contenedor-bienvenida tiene align-items: center */
+  }
+
+  #contenedor-bienvenida .texto-celeste {
+    white-space: nowrap;
+  }
+}
