@@ -1,4 +1,4 @@
-const obtenerUrlSegura = (rawUrl) => {
+export const obtenerUrlSegura = (rawUrl) => {
   if (typeof rawUrl !== "string") return "";
 
   const valor = rawUrl.trim();
