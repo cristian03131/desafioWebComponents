@@ -1,0 +1,62 @@
+.grilla-cards{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    align-items: stretch;
+}
+
+.card{
+    width: 100%;
+    min-height: 481px;
+    display: flex;
+    text-align: left;
+    flex-direction: column;
+    border-radius: 16px;
+    overflow: hidden;
+    background-color: #393E4680;
+    gap: 10px;
+    padding: 10px;
+}
+
+.card img {
+    width: 100%;
+    aspect-ratio: 16 / 20;
+    object-fit: cover;
+    display: block;
+}
+
+.card h2, .card p, .card a{
+    font-family: "Poppins", sans-serif;
+    color:#EEEEEE
+}
+
+.card h2 {
+  
+    font-weight: 700;
+    font-size: 2.0625rem;
+    line-height: 1.2;
+}
+
+.card p {
+   
+    font-weight: 400;
+    font-size: 1rem;
+    line-height: 1.5;
+    display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+}
+
+.card a {
+    margin-top: auto;
+    text-decoration: none;
+
+}
+
+@media(min-width: 1024px) {
+    .grilla-cards {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
